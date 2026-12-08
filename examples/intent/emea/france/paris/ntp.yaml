@@ -1,0 +1,10 @@
+# Paris : override local. La liste remplace celle de Global en entier.
+override:
+  reason: Serveur NTP local imposé sur la plaque parisienne (exemple fictif)
+  review_by: 2027-06-30
+ntp:
+  vrf: management
+  servers:
+    - address: 198.51.100.10
+      prefer: true
+    - address: 192.0.2.10

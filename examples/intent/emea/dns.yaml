@@ -1,0 +1,6 @@
+# EMEA
+dns:
+  domain: example.net
+  servers:
+    - address: 198.51.100.53
+    - address: 198.51.100.54

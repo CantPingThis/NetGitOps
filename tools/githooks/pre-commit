@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Activer avec : git config core.hooksPath tools/githooks
+set -euo pipefail
+files=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$files" ] && exit 0
+# shellcheck disable=SC2086
+exec python3 tools/scan_real_data.py $files

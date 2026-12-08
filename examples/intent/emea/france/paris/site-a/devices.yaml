@@ -1,0 +1,9 @@
+devices:
+  - name: sw-site-a-01
+    platform: cisco_iosxe
+    role: access
+    address: 203.0.113.11
+  - name: sw-site-a-02
+    platform: cisco_iosxe
+    role: access
+    address: 203.0.113.12

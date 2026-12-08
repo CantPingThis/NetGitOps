@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    # À adapter : label des runners internes et façon d'obtenir Python.
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aucune donnée réelle (ADR 0009)
+        run: python3 tools/scan_real_data.py
+
+      - name: Lint et tests
+        run: |
+          if [ -f pyproject.toml ]; then
+            python3 -m pip install -e ".[dev]"
+            ruff check .
+            pytest -q
+          else
+            echo "Pas encore de moteur : rien à tester."
+          fi
